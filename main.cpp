@@ -18,7 +18,7 @@ int main() {
     auto screen = ScreenInteractive::TerminalOutput();
     int selected = 0;
     Component menu = Menu(&File.show_contents(), &selected);
-    Component go_back = Button("Go to previous file", [&] {
+    Component go_back = Button("Go to parent directory", [&] {
         File.go_parent();
     });
     Component go_to_selected = Button("Go to selected directory" , [&] {
