@@ -17,7 +17,7 @@ int main() {
 
     auto screen = ScreenInteractive::TerminalOutput();
     int selected = 0;
-    Component menu = Menu(&File.contents, &selected);
+    Component menu = Menu(&File.show_contents(), &selected);
     Component go_back = Button("Go to previous file", [&] {
         File.go_parent();
     });
@@ -25,11 +25,15 @@ int main() {
         File.go_into(selected);
     });
     Component name_field = Input(&name, "Enter File To Be Created", opt);
-    Component create_file = Button("Create", [&] {
+    Component create_file = Button("Create File", [&] {
         File.create_file(name);
     });
+    Component delete_file = Button("Delete File", [&] {
+        File.delete_file(name);
+    });
     Component exit = Button("Exit", screen.ExitLoopClosure());
-    Component layout = Container::Vertical({menu, name_field, create_file, Container::Horizontal({go_back, go_to_selected, exit,})});
+    Component layout = Container::Vertical({menu, name_field, create_file,
+        delete_file, go_back, go_to_selected, exit});
 
 
 
@@ -42,6 +46,7 @@ int main() {
             separator(),
             name_field->Render(),
             create_file->Render(),
+            delete_file->Render(),
             go_back->Render(),
             go_to_selected->Render(),
             exit->Render()

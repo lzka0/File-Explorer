@@ -79,3 +79,16 @@ void FileExplo::create_file(const std::string& fileCreated) {
     o.close();
     update_contents();
 }
+
+void FileExplo::delete_file(const std::string& name) {
+    if (!exist(name) || name.empty()) return;
+    remove(path(currPath/path(name)));
+    update_contents();
+}
+
+void FileExplo::delete_file(const int& index) {
+    if (index >= contents.size()) return;
+    if (!exist(contents[index]) || contents[index].empty()) return;
+    remove(path(currPath/path(contents[index])));
+    update_contents();
+}

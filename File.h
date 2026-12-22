@@ -27,10 +27,12 @@ public:
     std::vector<std::string>& show_contents();
     bool exist(const std::string&);
     std::pair<files, path> folder(const std::string&);
-    std::vector<std::string> contents;
     std::string currentPath();
     void create_file(const std::string&);
+    void delete_file(const std::string&);
+    void delete_file(const int&);
 private:
+    std::vector<std::string> contents;
     path currPath = current_path();
     path parentPath = currPath.parent_path();
     directory_entry dirEnt{current_path()};
